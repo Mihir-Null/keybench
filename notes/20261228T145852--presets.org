@@ -1,0 +1,35 @@
+:PROPERTIES:
+:ID: 20261228T145852
+:END:
+#+title: Composing editing styles from presets
+#+filetags: :workbench:language:
+
+/Direction · Start with presets, eventually expose the primitives/
+
+* The point of a preset
+Someone who knows Helix, Vi, Kakoune, Meow or Emacs should be able to
+start with familiar interactions. A preset can itself draw on smaller
+presets. Users should be able to keep the parts that feel natural while
+learning what the host supports.
+
+* A proposed decomposition to test
+- Selection and motion determine what exists before the next action.
+- Composition determines when an action is complete and what a count
+  modifies. Cancellation and repeat reveal what has to be remembered.
+- [[id:20261228T145853][A shared vocabulary]] names actions and targets. A separate choice could place
+  those names on keys or under a leader.
+- Local exceptions can specialize one piece for one context.
+
+* Try one substitution
+Keep selection-first editing and the same local menu. Borrow just one
+operator-first interaction. Can both choices use “inner word”? If the
+operator is pending, do the local menu and Escape keep their old meanings?
+
+* Open decision
+Would you edit a preset by overriding a single rule, copying a component
+or introducing a new primitive? What should happen when its base changes?
+
+See [[id:20261228T145851][interaction units]] for the trace and [[id:20261228T145856][conflict resolution]] for conflicts.
+
+-----
+Back to the [[id:20261228T145848][project index]].

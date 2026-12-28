@@ -1,0 +1,38 @@
+:PROPERTIES:
+:ID: 20261228T145854
+:END:
+#+title: Editors, styles and capabilities
+#+filetags: :workbench:architecture:
+
+/First host chosen · Packaging open/
+
+Hel is the starting point within Emacs. Keep three decisions visible.
+Which editor runs the workbench? What editing style is being expressed?
+What operations and state does this particular installation expose? Hel
+can supply a selection operation even if the user chooses a different
+order for composing it.
+
+* Two options from the discussion
+- *Separate implementations.* Emacs and Lem each have a native workbench.
+  Share the concepts and examples. Each can follow its host’s conventions.
+  How do we keep their meanings aligned over time?
+- *Choose the target at the outset.* A common workflow asks the host what
+  it supports before offering choices. What would justify the cost of a
+  shared representation and execution boundary?
+
+* A portability test
+Take “change inner word” from [[id:20261228T145851][interaction units]]. Ask each implementation to report
+whether it can obtain the target, perform the change and enter insertion.
+Can it preserve selection orientation, cancellation and repeat behavior?
+Treat missing, unknown and supported as different answers. An apparent
+match by command name is weak evidence.
+
+* Question
+What should travel first — the vocabulary, the composition rules, physical
+bindings or a set of example interactions with expected results? A test
+case could be shared before choosing a common file format.
+
+See [[id:20261228T145850][the architecture outline]] and [[id:20261228T145855][the binding inventory]].
+
+-----
+Back to the [[id:20261228T145848][project index]].

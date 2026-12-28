@@ -1,0 +1,57 @@
+:PROPERTIES:
+:ID: 20261228T145851
+:END:
+#+title: The smallest unit of interaction
+#+filetags: :workbench:language:
+
+/Open · Last point of discussion/
+
+* One word, several possible units
+What is the smallest thing someone should be able to inspect, replace or
+reuse? Each answer below makes a different change easy.
+
+| Unit                | What I can change                         | What remains hidden                         |
+|---------------------+-------------------------------------------+---------------------------------------------|
+| Binding             | Put an existing behavior on a new key     | How the command decides what to do          |
+| Callable command    | Reuse a complete editor operation         | Its internal targets and assumptions        |
+| Action and object   | Reuse “inner word” with delete or change  | How a partial interaction proceeds          |
+| Guarded transition  | Define what Escape does while waiting     | The larger task spanning many steps         |
+| Expression          | Combine target, action and a fallback     | How the host implements each step           |
+| Intended outcome    | Describe what should hold after the edit  | Which operation reliably produces it        |
+
+* What a context-dependent transition explains
+A step takes the current interaction state, an input and relevant facts
+about the editor. It returns the next state and any effects to request.
+State is what the interaction remembers. Context is what it consults.
+The host can reject a request, so the actual result still needs checking.
+
+Consider two ways to /change inner word/, starting inside a word.
+
+| Style    | Input  | What is pending or visible                 | Requested effect                    |
+|----------+--------+--------------------------------------------+-------------------------------------|
+| Vi-like  | c      | Change is waiting for a target             | No edit yet                         |
+|          | i      | Waiting for the kind of inner object       | No edit yet                         |
+|          | w      | Target supplied                            | Change inner word and enter insert  |
+| Hel      | m i w  | Inner word is now selected                 | Make a selection visible            |
+|          | c      | Change uses the current selection          | Change selection and enter insert   |
+
+This comparison assumes ordinary editable text. Try Escape after =c i=
+and after =m i w=. One cancels pending input. In the other case the
+selection already exists. What should survive? Also try punctuation,
+multiple cursors and repeat before claiming the two edits are equivalent.
+
+* A hypothesis to challenge
+An expression might be the unit a person composes, a transition the unit
+they step through, and a capability the unit an editor supplies. A plain
+command could stay opaque until the user wants to change one part.
+A trace can describe native behavior without requiring a new interpreter.
+
+* Next conversation
+Which do you want to change independently first — the target “inner word”,
+the order, or cancellation? Sketch the smallest declaration that lets you
+make that one change. Then try the same idea on [[id:20261228T145859][contextual evaluation]].
+
+Related to [[id:20261228T145849][the design outline]], [[id:20261228T145852][composable presets]] and [[id:20261228T145854][host selection]].
+
+-----
+Back to the [[id:20261228T145848][project index]].

@@ -1,0 +1,30 @@
+:PROPERTIES:
+:ID: 20261228T145848
+:END:
+#+title: Programmable editor interaction
+#+filetags: :workbench:map:
+
+* Start here
+How would you teach an editor what “change this” or “evaluate this” means
+to you? The workbench should let you start with a familiar way of editing,
+try a change, see what the editor did and refine the language as you go.
+
+- [[id:20261228T145849][Design]] describes what the user can say.
+- [[id:20261228T145850][Architecture]] describes how an editor might carry it out.
+
+* Where the conversation paused
+Open [[id:20261228T145851][The smallest unit of interaction]]. Can we change the order of an action and a target without
+having to redefine either? Compare a pending change with an existing
+selection. The answer could affect both main notes.
+
+* Follow a question
+- How would I personalize a style? [[id:20261228T145852][Presets]] → [[id:20261228T145853][Vocabulary]] → [[id:20261228T145854][Host]].
+- What would a first pass in Hel do? [[id:20261228T145855][Inventory]] → [[id:20261228T145856][Review]] → [[id:20261228T145857][Trial]].
+- Where can the design fail? Test map precedence in [[id:20261228T145858][the local leader]] and the
+  meaning of a selection in [[id:20261228T145859][contextual evaluation]].
+- What did we learn from Kittymacs and Helheim? [[id:20261228T145900][Source trail]].
+
+* Working convention
+The two outlines carry the current direction. The other notes can evolve
+independently. Examples and questions are proposals until we choose them.
+When an answer changes another thread, link the decision at its source.

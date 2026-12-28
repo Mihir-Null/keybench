@@ -1,0 +1,41 @@
+:PROPERTIES:
+:ID: 20261228T145858
+:END:
+#+title: Case study — the local leader
+#+filetags: :workbench:case:
+
+/Candidate exercise · Source reading, pending live confirmation/
+
+* Three paths into the configuration
+At =.emacs.d= revision =b179f63=, =init.el= loads Helheim keybindings,
+enables =hel-keymap-mode= after Elpaca initialization and loads
+=lisp/local-leader.el=. Keep these paths separate when inspecting a key.
+
+- =SPC= exposes translated native sequences. The translator can describe
+  a proposed mapping even if another active map later wins.
+- Comma opens a context-specific map in many Hel normal-state buffers.
+  The multiple-cursors map can instead put a command there.
+- Apostrophe is a normal-state menu item. Its filter calls
+  =my/local-leader-map=, which temporarily excludes the multiple-cursors
+  override while looking up comma. It returns a keymap or nil.
+
+* Which module supplied the menu?
+Paths below are relative to =user-lisp/helheim/=.
+
+| Context    | Path and location                                    | Contribution                        |
+|------------+------------------------------------------------------+-------------------------------------|
+| Org        | org-mode/helheim-org-babel/helheim-org-babel.el L96   | , b after helheim-org-keys          |
+| Code cells | code-cells/helheim-code-cells.el L81                  | , e evaluates a cell or selection   |
+| Jupyter    | jupyter/helheim-jupyter.el L90                        | , j and , J start or attach kernels |
+
+* Small test
+Compare comma and apostrophe in Org and a cell buffer, first with one
+cursor and then with several. Describe the keys without invoking them.
+What must remain dynamic if the user edits the vocabulary? A copied
+snapshot of the menu could miss a new mode, a late binding or a filter.
+
+Continue with [[id:20261228T145855][the binding inventory]] and [[id:20261228T145853][shared vocabulary]]. For another example of two
+routes to an action, see [[id:20261228T145859][contextual evaluation]]. Revisions are in [[id:20261228T145900][the source trail]].
+
+-----
+Back to the [[id:20261228T145848][project index]].

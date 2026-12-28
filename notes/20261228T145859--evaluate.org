@@ -1,0 +1,42 @@
+:PROPERTIES:
+:ID: 20261228T145859
+:END:
+#+title: Case study — what should “evaluate this” mean?
+#+filetags: :workbench:case:
+
+/Candidate exercise · Source reading, pending live confirmation/
+
+* A single binding hides a policy
+In =.emacs.d= at =b179f63=, under =user-lisp/helheim/code-cells/=,
+=helheim-code-cells.el= L95–103 changes =C-c C-c= in
+=jupyter-repl-interaction-mode-map= after =jupyter-repl= loads.
+The command =+code-cells-eval-dwim= chooses a path by buffer.
+See =helheim-code-cells-lib.el= L181–208 for both commands.
+
+* Predictions to verify independently
+Assume the interaction map wins. Check the actual command first. These
+are expected branches from the source, not recorded runtime results.
+
+| Conditions                                     | Expected path or target                        |
+|------------------------------------------------+------------------------------------------------|
+| Cell mode off                                  | Delegate to jupyter-eval-line-or-region         |
+| Cell mode on, no active region                 | Current cell, or cells using count             |
+| Active word selected by ordinary Hel motion    | Still the cell if neither linewise nor extended |
+| Active whole lines or a Hel extend selection   | Evaluate the selected region                    |
+| Multiple cursors                               | Request evaluation once                         |
+
+Compare with =, e= in the cell map, which calls =+code-cells-eval=
+directly. A translated leader route is a third lookup to verify. For a
+safe test, record the selected bounds and stub the evaluator. Nothing
+needs to be sent to a kernel to check the decision.
+
+* A question about the language
+Should this remain a whole command, expose a reusable target like
+“deliberate selection or cell”, or let the user edit the rule choosing
+between targets? Would that same rule make sense inside an Org source
+block? Consider the evaluator, session and result placement separately.
+
+See [[id:20261228T145851][interaction units]], [[id:20261228T145853][shared vocabulary]] and [[id:20261228T145857][live trials]].
+
+-----
+Back to the [[id:20261228T145848][project index]].

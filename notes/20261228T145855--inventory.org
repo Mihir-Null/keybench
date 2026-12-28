@@ -1,0 +1,42 @@
+:PROPERTIES:
+:ID: 20261228T145855
+:END:
+#+title: From defined keys to effective bindings
+#+filetags: :workbench:prototype:
+
+/First pass · What happens here now?/
+
+Aim to collect current bindings and the functions they invoke across
+modules. A single buffer exposes only some of them. Preserve both what is
+defined in a particular map and what wins in a particular context.
+
+* Suggested first observation
+1. Pick a buffer and record major mode, active minor modes, Hel state,
+   cursor count and the packages loaded. Record only facts relevant to
+   the lookup. Do not store buffer contents.
+2. List bindings by source map, including prefixes, menu filters, command
+   remappings and shadowed entries where discoverable. Distinguish maps,
+   commands and forms that could not be resolved.
+3. Look up the actual sequence in that buffer. Compare the effective
+   answer with the source entry. Record a known definition site separately
+   from an inferred owner.
+4. Change one condition and repeat. Mark unvisited contexts and deferred
+   modules as unknown. Revisit them when they load.
+
+* Example to inspect without executing the command
+In a representative buffer, compare =C-h k= on the native sequence with
+the translated sequence and inspect the source map using
+=M-x hel-keymap-report= when available. In Elisp, compare
+=(key-binding (kbd "C-c C-c") nil t)= with
+=(key-binding (kbd "C-c C-c"))= to see whether command remapping matters.
+Neither lookup alone identifies every layer that contributed.
+
+* Question
+What is the smallest set of observations that explains why apostrophe
+and comma might differ in [[id:20261228T145858][the local leader]]? Which information must be fresh
+before we can trust [[id:20261228T145856][conflict resolution]]?
+
+See [[id:20261228T145850][the architecture outline]] and [[id:20261228T145900][the source trail]].
+
+-----
+Back to the [[id:20261228T145848][project index]].

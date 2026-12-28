@@ -1,0 +1,40 @@
+:PROPERTIES:
+:ID: 20261228T145853
+:END:
+#+title: A vocabulary shared by editing and leader maps
+#+filetags: :workbench:language:
+
+/Working question · How much meaning can be shared?/
+
+* A small language exercise
+Suppose I want to say “evaluate this” through a local leader, a selection
+action or a menu. Can I teach the workbench what “this” refers to once?
+
+| Concept       | Question for the person designing the interaction    |
+|---------------+------------------------------------------------------|
+| Vocabulary    | Which actions and objects do I name?                 |
+| Grammar       | May I pick the action or the object first?           |
+| Syntax        | Which keys, menu entries or chords express it?       |
+| Semantics     | Which code will run and where?                       |
+| Compatibility | Can this action accept a cell, a block or a region?  |
+| Context       | Which target and evaluator are available here?       |
+
+* Two different kinds of reuse
+A translation can take an existing sequence and give it a leader spelling.
+A semantic rule can reserve the same local slot for a role across major
+modes, even if the existing sequences are unrelated. The two can collide.
+
+For example, could an /executable unit/ mean a source block in Org and a
+cell in a notebook? Does evaluating a region use the same session and
+results policy? Keep a command whole if the distinction cannot be exposed
+reliably. A user should still be able to bind it.
+
+* Question to take to Emacs
+Should the local menu present one contextual “evaluate” with an explanation
+of the current target, or explicit entries for each target? Compare
+[[id:20261228T145858][the local leader]] with [[id:20261228T145859][contextual evaluation]] before choosing.
+
+See [[id:20261228T145849][the design outline]] and [[id:20261228T145856][conflict resolution]].
+
+-----
+Back to the [[id:20261228T145848][project index]].

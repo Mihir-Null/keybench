@@ -1,0 +1,96 @@
+#+title: A workbench for programmable editor interaction
+
+Teach an editor how you think about editing. Start with a familiar style,
+inspect the bindings you already have and reshape the grammar and vocabulary
+together. The first environment is Hel in Emacs.
+
+This is a design workspace. The two working outlines and their discussion
+threads are Org nodes. There is no workbench package to load yet.
+
+* Pick up the conversation
+1. Open the repository root as the ECA project. Read [[file:HANDOFF.md][the handoff]] for the
+   conversation so far and a pasteable prompt.
+2. Start a chat with =/workbench units= to resume the question about
+   interaction primitives. Use a fresh chat per topic if useful. The
+   prompt is in =.eca/commands/workbench.md=. If ECA does not list it,
+   paste the opening prompt from =HANDOFF.md= into a project chat.
+3. Open [[file:notes/20261228T145848--index.org][Programmable editor interaction]] for the map. The links below work by filename, even before
+   Org has indexed the notes.
+
+* Topic directory
+Each short name is an argument to =/workbench=. The filenames start with
+the same timestamp as the file-level Org ID.
+
+** Working outlines
+- =index= · [[file:notes/20261228T145848--index.org][Programmable editor interaction]]
+  Choose a thread or resume a discussion.
+- =design= · [[file:notes/20261228T145849--design.org][Editor interaction as a language]]
+  What people can express and refine.
+- =architecture= · [[file:notes/20261228T145850--architecture.org][Architecture for a first prototype]]
+  Host responsibilities and the first feedback loop.
+
+** Language and hosts
+- =units= · [[file:notes/20261228T145851--units.org][The smallest unit of interaction]]
+  Resume here — what should be independently editable?
+- =presets= · [[file:notes/20261228T145852--presets.org][Composing editing styles from presets]]
+  Decide which parts of a style travel together.
+- =vocabulary= · [[file:notes/20261228T145853--vocabulary.org][A vocabulary shared by editing and leader maps]]
+  Give commands and composed bindings a common meaning.
+- =targets= · [[file:notes/20261228T145854--targets.org][Editors, styles and capabilities]]
+  Compare separate implementations and selectable hosts.
+
+** The first loop
+- =inventory= · [[file:notes/20261228T145855--inventory.org][From defined keys to effective bindings]]
+  Collect existing maps, commands, context and provenance.
+- =planning= · [[file:notes/20261228T145856--planning.org][Rebinding and manual conflict resolution]]
+  Decide which changes the workbench can propose.
+- =trial= · [[file:notes/20261228T145857--trial.org][Trying, verifying and saving an interaction]]
+  Separate preview, live behavior, rollback and persistence.
+
+** Examples and sources
+- =leader= · [[file:notes/20261228T145858--leader.org][Case study — the local leader]]
+  Trace comma, apostrophe and translated SPC across maps.
+- =evaluate= · [[file:notes/20261228T145859--evaluate.org][Case study — what should “evaluate this” mean?]]
+  Distinguish a deliberate selection, incidental motion and a cell.
+- =history= · [[file:notes/20261228T145900--history.org][From Kittymacs to the Hel prototype]]
+  Find the earlier proposals and the relevant forks.
+
+
+* Use org-node in the existing Helheim setup
+Keep a single indexed copy of this repository. If it lives under a directory
+org-mem already watches, refresh the cache with =M-x org-mem-reset=.
+
+Otherwise, to add this checkout for the current Emacs session, open the
+root =README.org= and evaluate this form with =M-:= after startup.
+
+#+begin_src emacs-lisp
+(progn
+  (require 'org-mem)
+  (add-to-list 'org-mem-watch-dirs
+               (expand-file-name "notes" default-directory))
+  (org-mem-reset))
+#+end_src
+
+For future sessions, add the absolute path to this checkout’s =notes/=
+directory to =org-mem-watch-dirs= in your local Emacs config after the
+Helheim defaults are set. Keep the existing watched directories.
+
+When indexing finishes, use =M-x org-node-find= and search for
+“Programmable editor interaction”. Follow an ID link with =C-c C-o=.
+In the referenced Helheim config, =C-c n b= shows backlinks from an Org
+buffer and =C-c n x d= lists dead ID links. Relative links in this README
+also work on GitHub. Links between notes use Org IDs.
+
+* Archive
+- [[file:archive/conversation-transcript.md][Conversation transcript]] — see turns 7 and 8 for the project brief and
+  the first prototype. The transcript marks where original replies are missing.
+- [[file:archive/keybinding-workbench-design-reference.md][Historical design reference]] — the original upload, including its source
+  links, earlier proposals and open questions.
+
+ECA can consult these on demand. This public copy omits four personal
+library and coding session URLs while preserving the reference titles.
+
+* As the notes evolve
+Keep the =:ID:= when moving a note. Give a split-off idea its own ID,
+link it from the originating note and add its filename and topic above.
+If using automatic backlink drawers, review changes before publishing.

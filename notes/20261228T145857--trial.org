@@ -1,0 +1,39 @@
+:PROPERTIES:
+:ID: 20261228T145857
+:END:
+#+title: Trying, verifying and saving an interaction
+#+filetags: :workbench:prototype:
+
+/Design goal · Inspectable, reproducible, reversible changes/
+
+* One proposed experiment
+Pick a harmless command in a disposable buffer. Keep the four views from
+[[id:20261228T145850][the architecture outline]] distinct.
+
+| View      | Evidence to keep                                      |
+|-----------+-------------------------------------------------------|
+| Observed  | Original map entries and the winner in this context    |
+| Desired   | The rule or exception the user actually approved       |
+| Proposed  | The exact map changes and any behavior they require    |
+| Realized  | The effective result after a trial in the same context |
+
+1. Preview the change without activating it. Make the old path visible.
+2. Try it for a bounded scope. Check the new binding, an unaffected
+   neighbor, cancellation and another mode. A shadowed binding is a
+   failed trial even if the generated map looks correct.
+3. Remove the trial and check the previous behavior. If another package
+   changed the same entry meanwhile, show the difference before restoring
+   anything. Reverting a map cannot undo code already sent to a kernel.
+4. Save only by choice. Reopen with the workbench UI closed and compare
+   the outcome. Reapply once to detect duplicate hooks or layers.
+
+* Open design choices
+What belongs in the saved declaration, what can be regenerated, and what
+must be recorded about the host? Would native maps plus a small helper
+suffice? Could an interaction require persistent state across commands?
+
+Test [[id:20261228T145858][the local leader]] before assuming a dispatcher is required. Revisit [[id:20261228T145851][interaction units]]
+if a native prefix cannot express the desired behavior.
+
+-----
+Back to the [[id:20261228T145848][project index]].

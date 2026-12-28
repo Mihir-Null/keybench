@@ -1,0 +1,49 @@
+:PROPERTIES:
+:ID: 20261228T145849
+:END:
+#+title: Editor interaction as a language
+#+filetags: :workbench:design:
+
+/Working outline 0.1 · Design/
+
+*Goal.* Let people teach an editor how they think about editing, even before
+they know its commands. As they try an interaction, the workbench shows
+what the editor can do and helps them refine the language or extend the
+editor.
+
+* What the user can define
+- *Vocabulary* names actions and objects, such as /evaluate/, /selection/,
+  /cell/ and /block/. A leader menu is one way to expose that vocabulary.
+- *Grammar* determines how actions and objects combine over time. A user
+  might select a cell and then act, or choose an action and wait for a
+  target. The grammar also describes cancellation, repetition and the
+  resulting state.
+- *Syntax* gives those choices a physical form through keys, prefixes,
+  chords or other inputs.
+- *Context* determines which meanings apply in the current mode,
+  selection, document and session.
+
+* How the language evolves
+Start with a task like *“evaluate this.”* When a selection sits inside a
+code cell, both are plausible targets. Show what each choice would do.
+Let the user choose a default, add an explicit alternative or teach the
+editor a missing operation.
+
+Repeat at any level, from a single binding to a rule shared across modes.
+Keep approved choices stable as new capabilities appear. Make every change
+explainable, testable live, reversible and reproducible.
+
+* Direction from the discussion
+Use the language analogy to organize the project. Work on the editing
+grammar and the meaning of composed bindings together. Start from
+[[id:20261228T145852][composable presets]]. Eventually let people build their own styles from primitives.
+
+* Questions to develop separately
+- [[id:20261228T145851][Interaction units]] — what part of an interaction can a user edit independently?
+- [[id:20261228T145853][Vocabulary]] — how can one word work across several modules?
+- [[id:20261228T145859][Evaluation]] — what tells us that a selection was intentional?
+
+Continue to [[id:20261228T145850][the architecture outline]].
+
+-----
+Back to the [[id:20261228T145848][project index]].

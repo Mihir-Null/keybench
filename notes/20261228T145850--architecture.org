@@ -1,0 +1,59 @@
+:PROPERTIES:
+:ID: 20261228T145850
+:END:
+#+title: Architecture for a first prototype
+#+filetags: :workbench:architecture:
+
+/Working outline 0.1 · Architecture/
+
+*First host.* Hel in the existing Emacs configuration.
+
+*Portability goal.* Preserve the user’s intent across editors such as
+Emacs and Lem, and across editing styles such as Helix, Kakoune, Meow,
+Vi and Emacs.
+
+* Responsibilities to separate
+- *Editor and modal adapters* report available actions, state and effective
+  bindings. They expose what the host can execute and where support is
+  missing or unknown.
+- *Interaction model* records the user’s grammar, vocabulary, input choices
+  and contextual rules independently of editor command names.
+- *Planner and workbench* match intent to capabilities, explain conflicts
+  and gaps, and preview the smallest affected set of changes.
+- *Host integration* generates native maps and any required behavior,
+  activates a trial, checks the actual result and removes the changes it owns.
+
+* What a trial must show
+*Observed → desired → proposed → realized.* Keep the current behavior,
+user intent, candidate changes and verified outcome separately inspectable.
+Trying a rule and saving it are separate decisions. Approved interactions
+should keep working with the workbench closed.
+
+* Starting points in Emacs
+[[https://github.com/Mihir-Null/hel-leader/blob/d97ccf2/hel-keymap.el#L464][Hel’s leader translator]] already describes native and translated bindings.
+The local leader looks up the active comma menu. The code cells module
+changes how Jupyter’s =C-c C-c= behaves in a cell buffer. See the notes
+on [[id:20261228T145858][the local leader]] and [[id:20261228T145859][contextual evaluation]] for paths into the configuration.
+
+* First loop clarified in discussion
+1. [[id:20261228T145855][Inventory]] — collect the bindings and functions across modules,
+   marking what was loaded and which contexts were inspected.
+2. [[id:20261228T145856][Review]] — apply the user’s existing rules and show the proposed
+   rebindings, missing commands and conflicts.
+3. Let the user confirm, add, resolve, defer, or extend the language.
+   Recompute the affected choices.
+4. [[id:20261228T145857][Trial]] — try a result, inspect it in Emacs and decide what to keep.
+
+The first loop relies on explicit rules and human judgement. Semantic
+inference or an LLM using the same tools could come later.
+
+* Still open
+Which interaction comes first? Where do native bindings suffice, and
+where would we need stateful behavior? What does a saved declaration look
+like? How should [[id:20261228T145854][host selection]] relate to separate implementations?
+
+These responsibilities follow from [[id:20261228T145849][the design outline]]. Package boundaries and the
+runtime remain open.
+
+-----
+Back to the [[id:20261228T145848][project index]].

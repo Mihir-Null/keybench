@@ -1,0 +1,40 @@
+:PROPERTIES:
+:ID: 20261228T145856
+:END:
+#+title: Rebinding and manual conflict resolution
+#+filetags: :workbench:prototype:
+
+/First pass · Apply the language the user has already declared/
+
+Collect a binding and its command from [[id:20261228T145855][the binding inventory]]. Keep the old path
+visible while showing which rule proposed a new path, where it applies
+and what it would displace. A missing rule can remain a gap.
+
+* A collision to reason through
+Imagine reserving a local key for “evaluate this” when a package already
+uses it for an unrelated command. In a different mode the key is free.
+Show the two contexts and an example of the clash. A person might choose
+a different spelling, narrow the rule, extend the vocabulary, add a command
+or deliberately leave the current behavior in place.
+
+| Finding                           | What to put in front of the user                  |
+|-----------------------------------+---------------------------------------------------|
+| Two commands want the same key    | The overlapping context and both sources          |
+| A command occupies a prefix       | Which longer sequences would become unreachable  |
+| A higher-priority map wins        | The observed winner and the proposed binding      |
+| The target lacks an operation     | What is missing and which cases still work        |
+| The relevant mode was never seen  | What to load or inspect before deciding           |
+
+* A stability test
+Approve an exception, then add one module. Recompute and explain every
+affected assignment. Which choices should stay fixed? If two explicit
+choices are incompatible, bring both back for review.
+
+* Question
+When should a local correction become a rule shared by other modes? Show
+the affected bindings before broadening its scope.
+
+Follow the rule from [[id:20261228T145853][shared vocabulary]] to [[id:20261228T145857][live trials]]. The planning algorithm is open.
+
+-----
+Back to the [[id:20261228T145848][project index]].

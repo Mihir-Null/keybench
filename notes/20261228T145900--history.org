@@ -1,0 +1,53 @@
+:PROPERTIES:
+:ID: 20261228T145900
+:END:
+#+title: From Kittymacs to the Hel prototype
+#+filetags: :workbench:reference:
+
+/Source trail · Recheck revisions before implementing/
+
+* Why this project exists
+A feature-by-feature review of the Helheim configuration exposed one
+interaction spread across several forks and modules. The initial cleanup
+goal was to bring custom bindings and keymaps into one reusable tool.
+The larger question became how users could program their editing language
+without first learning every package API.
+
+* What to carry forward
+- Kittymacs explored a shared layout for Meow. The [[https://github.com/Mihir-Null/kittymacs/blob/90b763f/docs/superpowers/specs/2026-09-13-uwumacs-design.md][UwUmacs design]] proposed
+  showing ownership, scope and live keys. The [[https://github.com/Mihir-Null/kittymacs/commit/c0e7c97][prototype was removed]].
+  The [[https://github.com/Mihir-Null/kittymacs/blob/742428d/literate/41-leader.org][literate leader]] is worth revisiting for native SPC maps, shared
+  local groups and [[https://github.com/Mihir-Null/kittymacs/commit/5148245][one home per command]].
+- A smaller experiment would translate existing Emacs prefixes into
+  native leader maps. This directly motivates inspection and conflict
+  reporting. It cannot by itself decide what “evaluate” ought to mean.
+- The current direction includes editing behavior as well as bindings.
+  How much behavior to own is open. An inspector, a translator and a
+  language workbench are useful scopes to compare.
+
+* Where to look in the Hel setup
+The configuration’s =init.el= L184–215 selects the forks. These are
+source snapshots. Check installed versions before testing a live buffer.
+
+| Repository    | Branch  | Revision | Useful entry point                                    |
+|---------------+---------+----------+-------------------------------------------------------|
+| .emacs.d      | main    | b179f63  | init.el L419–440, lisp/local-leader.el L24             |
+| hel           | dev     | 9f26e33  | [[https://github.com/Mihir-Null/hel/blob/9f26e33/hel-core.el#L762][state-specific binding]] and [[https://github.com/Mihir-Null/hel/blob/9f26e33/hel-keybindings.el#L267][inner word]]              |
+| hel-collection | dev    | 6240481  | [[https://github.com/Mihir-Null/hel-collection/blob/6240481/hel-collection.el#L466][mode discovery]] and [[https://github.com/Mihir-Null/hel-collection/blob/6240481/modes/jupyter/hel-collection-jupyter.el][Jupyter integration]]              |
+| hel-leader    | testing | d97ccf2  | [[https://github.com/Mihir-Null/hel-leader/blob/d97ccf2/hel-keymap.el#L464][translation records]] and [[https://github.com/Mihir-Null/hel-leader/blob/d97ccf2/hel-keymap.el#L1296][read-only report]]             |
+
+Follow the configuration to [[id:20261228T145858][the local leader]] and [[id:20261228T145859][contextual evaluation]]. Keep Hel Collection’s
+REPL keys separate from the evaluation binding in the source buffer.
+
+* Archived sources
+The [[file:../archive/keybinding-workbench-design-reference.md][full historical design reference]] covers discovery (§6), assignment and
+conflicts (§§7–10), verification and persistence (§§11–12) and open
+decisions (§19). See §22 for the sources and limits of recovery.
+
+The [[file:../archive/conversation-transcript.md][conversation transcript]] records how the project grew out of the Helheim
+review. See turns 7–8 for the design brief, presets, feedback loop and
+the question about the smallest unit. Earlier proposals are background.
+The current direction lives in [[id:20261228T145849][the design outline]] and [[id:20261228T145850][the architecture outline]].
+
+-----
+Back to the [[id:20261228T145848][project index]].
